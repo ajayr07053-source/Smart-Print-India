@@ -1,6 +1,6 @@
 "use client";
-import { useMemo, useState } from "react";
 import { useParams } from "next/navigation";
+import Link from "next/link";
 import { PDFDocument } from "pdf-lib";
 type PrintFile={file:File,pages:number};
 export default function ShopOrder(){
@@ -28,7 +28,7 @@ export default function ShopOrder(){
   finally{setBusy(false);}
  }
  return <main className="shell">
-  <header className="top"><a className="brand" href="/">SMART <span>PRINT</span> INDIA</a><span className="pill">दुकान QR: {slug}</span></header>
+  <header className="top"><Link className="brand" href="/">SMART <span>PRINT</span> INDIA</Link><span className="pill">दुकान QR: {slug}</span></header>
   <section className="hero"><div><div className="eyebrow">SHOP PRINT ORDER</div><h1>अपनी फाइल यहां अपलोड करें</h1><p>आपका ऑर्डर इसी QR वाली दुकान के लिए बनेगा। ग्राहक लॉगिन की जरूरत नहीं है।</p></div><div className="pricebox"><div className="muted">प्रति पेज कीमत</div><div className="price">₹5</div><strong>₹4 दुकान · ₹1 प्लेटफॉर्म</strong></div></section>
   <section className="section card"><h2>1. PDF या फोटो चुनें</h2><p className="muted">PDF पेज संख्या ब्राउज़र में पढ़ी जाएगी। फाइल अभी केवल इस डिवाइस पर चुनी गई है; सुरक्षित अपलोड सर्वर कनेक्शन के बाद सक्रिय होगा।</p><div className="field"><label>फाइलें (PDF / JPG / PNG / WEBP, अधिकतम 20 MB प्रति फाइल)</label><input type="file" accept="application/pdf,image/jpeg,image/png,image/webp" multiple onChange={e=>choose(e.target.files)}/></div>{busy&&<p>फाइल पढ़ी जा रही है…</p>}{items.map((x,i)=><div className="listitem" key={x.file.name+i}><span>{x.file.name}</span><b>{x.pages} पेज</b></div>)}</section>
   <section className="section card"><h2>2. प्रिंट विकल्प</h2><div className="formgrid">
@@ -41,6 +41,6 @@ export default function ShopOrder(){
    <div className="field full"><label>दुकान के लिए निर्देश (वैकल्पिक)</label><textarea rows={3} value={note} onChange={e=>setNote(e.target.value)} placeholder="उदाहरण: स्टेपल कर दें"/></div>
   </div></section>
   <section className="section card"><h2>3. अनुमानित बिल</h2><div className="list"><div className="listitem"><span>कुल दस्तावेज पेज</span><b>{pages}</b></div><div className="listitem"><span>कॉपी</span><b>{copies}</b></div><div className="listitem"><span>कुल प्रिंट पेज</span><b>{billPages}</b></div><div className="listitem"><span>अनुमानित कुल</span><b>₹{total}</b></div></div><button className="primary" disabled={!canSend} onClick={()=>alert("ऑर्डर सबमिशन अभी सक्रिय नहीं है। सुरक्षित स्टोरेज और Smart Print India सर्वर कनेक्शन पूरा होने के बाद यहां ऑर्डर भेजा जाएगा।")}>ऑर्डर भेजें (जल्द सक्रिय होगा)</button><p className="notice">अभी कोई फाइल अपलोड नहीं होती, ऑर्डर सेव नहीं होता और पेमेंट/प्रिंट शुरू नहीं होता। यह दुकान QR ऑर्डर फॉर्म का परीक्षण संस्करण है।</p></section>
-  <footer className="footer"><a href="/legal/terms">नियम</a> · <a href="/legal/privacy">गोपनीयता</a> · <a href="/legal/refunds">रिफंड नीति</a></footer>
+  <footer className="footer"><Link href="/legal/terms">नियम</Link> · <Link href="/legal/privacy">गोपनीयता</Link> · <Link href="/legal/refunds">रिफंड नीति</Link></footer>
  </main>
 }
