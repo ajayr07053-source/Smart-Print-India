@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default async function Track({params}:{params:Promise<{token:string}>}){const {token}=await params;return <main className="shell"><header className="top"><Link className="brand" href="/">SMART <span>PRINT</span> INDIA</Link></header><section className="card"><h1>ऑर्डर ट्रैकिंग</h1><p>ट्रैकिंग कोड: <b>{token}</b></p><p className="notice">ऑर्डर ट्रैकिंग सर्वर अभी कनेक्ट नहीं है। वास्तविक ऑर्डर बनने के बाद यहां दुकान द्वारा स्वीकार, प्रिंटिंग और तैयार होने का स्टेटस दिखेगा।</p><Link href="/">होम पेज पर जाएँ</Link></section></main>}
