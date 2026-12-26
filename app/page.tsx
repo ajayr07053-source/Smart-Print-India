@@ -1,3 +1,4 @@
+import Link from "next/link";
 "use client";
 export default function Home(){
  return <main className="shell">
